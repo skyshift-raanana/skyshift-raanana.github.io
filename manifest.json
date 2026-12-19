@@ -1,0 +1,19 @@
+{
+ "name": "SKY SHIFT – ניהול סידור",
+ "short_name": "SKY SHIFT",
+ "start_url": "m.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0f1419",
+ "theme_color": "#0f1419",
+ "dir": "rtl",
+ "lang": "he",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
