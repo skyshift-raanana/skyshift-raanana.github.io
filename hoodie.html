@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קפוצ׳ון ממותג – iJump ראשון לציון</title>
+<meta property="og:title" content="קפוצ׳ון ממותג – iJump ראשון לציון">
+<meta property="og:image" content="https://skyshift-raanana.github.io/ijump-icon.png">
+<meta name="theme-color" content="#0f1419">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" href="ijump-icon.png"><link rel="apple-touch-icon" href="ijump-icon.png">
+<link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com">
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#fff;color:#0f1419;font:18px/1.6 Tahoma,Arial,sans-serif;text-align:center}img{width:96px;border-radius:20px}button{border:0;border-radius:10px;min-height:48px;padding:0 24px;font:700 16px Tahoma,Arial;background:#98d221;color:#0f1419}</style>
+</head><body><div><img src="ijump-icon.png" alt="iJump"><p id="s" role="status">טוענים את הטופס…</p></div>
+<script>
+(function(){
+var API='https://script.google.com/macros/s/AKfycbyddrqUhmcgy7bCvdUDM0bDw3XLRjCpU8NviXsQ_-ElEUmQSD235_lHG1sMQMa2pBYO/exec';
+function post(o){return fetch(API,{method:'POST',body:JSON.stringify(o)}).then(function(r){return r.json()})}
+// מחליף את google.script.run, כדי שהטופס יעבוד גם מחוץ ל-Google
+function shim(API){
+  window.google={script:{get run(){var s,f,p=new Proxy({},{get:function(t,k){
+    if(k==='withSuccessHandler')return function(h){s=h;return p};
+    if(k==='withFailureHandler')return function(h){f=h;return p};
+    return function(){fetch(API,{method:'POST',body:JSON.stringify({f:k,a:[].slice.call(arguments)})}).then(function(r){return r.json()}).then(function(o){if(o.err!=null){if(f)f({message:o.err})}else if(s)s(o.ok)},function(){if(f)f({message:'אין חיבור לרשת'})})};
+  }});return p}}};
+  window.addEventListener('hashchange',function(){location.reload()});
+}
+var p={};location.hash.slice(1).split('&').forEach(function(x){var i=x.indexOf('=');if(i>0)p[x.slice(0,i)]=decodeURIComponent(x.slice(i+1))});
+var n=0;
+function load(){post({page:p}).then(function(o){
+  if(!o.ok)throw 0;
+  var h=o.ok.replace('<head>',function(){return '<head><script>('+shim+')('+JSON.stringify(API)+')<\/script><link rel="icon" type="image/png" href="ijump-icon.png">'});
+  document.open();document.write(h);document.close();
+}).catch(function(){
+  if(++n<3)return setTimeout(load,1200);
+  var s=document.getElementById('s');s.textContent='הטופס לא נטען. בדקו שיש אינטרנט ונסו שוב. ';
+  var b=document.createElement('button');b.textContent='ניסיון נוסף';b.onclick=function(){location.reload()};s.appendChild(document.createElement('br'));s.appendChild(b);
+})}
+load();
+})();
+</script></body></html>
